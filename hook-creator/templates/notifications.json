@@ -1,0 +1,48 @@
+{
+  "name": "Notification Hooks",
+  "description": "Desktop notifications for important events",
+  "linux": {
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Write|Edit",
+          "hooks": [{
+            "type": "command",
+            "command": "notify-send 'Claude Code' 'File modified' -u low 2>/dev/null || true"
+          }]
+        }
+      ],
+      "Stop": [
+        {
+          "matcher": "",
+          "hooks": [{
+            "type": "command",
+            "command": "notify-send 'Claude Code' 'Session ended' -u normal 2>/dev/null || true"
+          }]
+        }
+      ]
+    }
+  },
+  "macos": {
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Write|Edit",
+          "hooks": [{
+            "type": "command",
+            "command": "osascript -e 'display notification \"File modified\" with title \"Claude Code\"' 2>/dev/null || true"
+          }]
+        }
+      ],
+      "Stop": [
+        {
+          "matcher": "",
+          "hooks": [{
+            "type": "command",
+            "command": "osascript -e 'display notification \"Session ended\" with title \"Claude Code\"' 2>/dev/null || true"
+          }]
+        }
+      ]
+    }
+  }
+}

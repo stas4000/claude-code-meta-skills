@@ -1,0 +1,49 @@
+{
+  "name": "Logging Hooks",
+  "description": "Complete logging setup for command and file operations",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{
+          "type": "command",
+          "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] PRE-CMD: $TOOL_INPUT\" >> ~/.claude/commands.log"
+        }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{
+          "type": "command",
+          "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] POST-CMD: exit=$?\" >> ~/.claude/commands.log"
+        }]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [{
+          "type": "command",
+          "command": "echo \"[$(date '+%Y-%m-%d %H:%M:%S')] FILE-CHANGE: $TOOL_INPUT\" >> ~/.claude/files.log"
+        }]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [{
+          "type": "command",
+          "command": "echo \"\\n=== SESSION START: $(date) ===\" >> ~/.claude/session.log"
+        }]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [{
+          "type": "command",
+          "command": "echo \"=== SESSION END: $(date) ===\\n\" >> ~/.claude/session.log"
+        }]
+      }
+    ]
+  }
+}

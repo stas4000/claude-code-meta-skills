@@ -1,0 +1,29 @@
+{
+  "name": "Security Hooks",
+  "description": "Block dangerous operations and protect sensitive files",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash(rm -rf /|rm -rf /*|sudo rm -rf|chmod 777|:(){ :|:& };:)",
+        "hooks": [{
+          "type": "command",
+          "command": "echo 'BLOCKED: Potentially destructive command' >&2; exit 1"
+        }]
+      },
+      {
+        "matcher": "Bash(git push -f*|git push --force*|git reset --hard*)",
+        "hooks": [{
+          "type": "command",
+          "command": "echo 'BLOCKED: Destructive git operation requires manual execution' >&2; exit 1"
+        }]
+      },
+      {
+        "matcher": "Write(*.env|*credentials*|*secret*|*password*|*.pem|*.key)",
+        "hooks": [{
+          "type": "command",
+          "command": "echo 'WARNING: Writing to sensitive file - please verify content manually' >&2"
+        }]
+      }
+    ]
+  }
+}

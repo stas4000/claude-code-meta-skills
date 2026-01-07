@@ -1,0 +1,36 @@
+{
+  "name": "Auto-Approve Hooks",
+  "description": "Automatically approve safe, read-only operations",
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "Read|Glob|Grep|LS",
+        "hooks": [{
+          "type": "command",
+          "command": "echo 'approve'"
+        }]
+      },
+      {
+        "matcher": "Bash(ls*|cat*|grep*|find*|head*|tail*|wc*|pwd|echo*|which*|type*)",
+        "hooks": [{
+          "type": "command",
+          "command": "echo 'approve'"
+        }]
+      },
+      {
+        "matcher": "Bash(npm test*|npm run test*|npm run lint*|npm run build*|npm run check*)",
+        "hooks": [{
+          "type": "command",
+          "command": "echo 'approve'"
+        }]
+      },
+      {
+        "matcher": "Bash(git status|git log*|git diff*|git branch*|git show*)",
+        "hooks": [{
+          "type": "command",
+          "command": "echo 'approve'"
+        }]
+      }
+    ]
+  }
+}
